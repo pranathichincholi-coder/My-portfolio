@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pranathi CP — Cosmic Psyche &amp; Research Portfolio</title>
+  <meta name="description" content="Whimsical research and psychology portfolio of Pranathi CP — MSc Psychology student in Bengaluru." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald: {
+              deep: '#032B1E',
+              royal: '#074B34',
+              velvet: '#0D6346',
+              mist: '#E6F2EC',
+            },
+            cosmic: {
+              night: '#160B29',
+              plum: '#2B144D',
+              amethyst: '#7A49C4',
+              lilac: '#D8C4F8',
+              rose: '#F497B6',
+            },
+            gold: {
+              antique: '#D4A84F',
+              bright: '#F6D78B',
+              soft: '#FFF3D1',
+            },
+            ivory: {
+              cream: '#FDF8F2',
+              warm: '#F5ECE9',
+            }
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FDF8F2;
+      color: #160B29;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(122, 73, 196, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 88% 72%, rgba(7, 75, 52, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 50% 45%, rgba(244, 151, 182, 0.08) 0%, transparent 50%);
+      overflow-x: hidden;
+    }
+
+    .whimsy-hero {
+      background:
+        radial-gradient(circle at 18% 24%, rgba(244, 151, 182, 0.22) 0%, transparent 36%),
+        radial-gradient(circle at 78% 30%, rgba(122, 73, 196, 0.38) 0%, transparent 45%),
+        radial-gradient(circle at 55% 85%, rgba(13, 99, 70, 0.55) 0%, transparent 50%),
+        linear-gradient(135deg, #032B1E 0%, #160B29 52%, #074B34 100%);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.25) rotate(20deg); }
+    }
+    @keyframes popHeartOnDog {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.5); }
+      25% { opacity: 1; transform: translate(calc(-50% + var(--tx, 0px)), -10px) scale(1.2); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx, 0px)), -78px) scale(1.65); }
+    }
+    @keyframes sparkleFade {
+      0% { opacity: 1; transform: translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-45px) scale(1.3); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .animate-twinkle { animation: twinkle 3.6s ease-in-out infinite; }
+    .animate-twinkle-slow { animation: twinkle 5.8s ease-in-out infinite 1.2s; }
+
+    .shimmer-text {
+      background: linear-gradient(90deg, #F6D78B, #F497B6, #D8C4F8, #F6D78B);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+
+    .arch-portrait {
+      border-radius: 9999px 9999px 24px 24px;
+      border: 2px solid rgba(246, 215, 139, 0.7);
+      box-shadow:
+        0 0 0 7px rgba(122, 73, 196, 0.25),
+        0 25px 60px -15px rgba(0, 0, 0, 0.55);
+    }
+
+    .whimsy-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .whimsy-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      border-color: #7A49C4;
+      box-shadow: 0 22px 40px -18px rgba(43, 20, 77, 0.28);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sparkle-trail {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 14px;
+      animation: sparkleFade 0.85s ease-out forwards;
+    }
+
+    .dog-heart {
+      position: absolute;
+      pointer-events: none;
+      z-index: 30;
+      font-size: 28px;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+      animation: popHeartOnDog 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-cosmic-amethyst selection:text-white">
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-50 bg-cosmic-night/90 backdrop-blur-md border-b border-gold-antique/25 text-ivory-cream">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#top" class="font-display text-lg md:text-xl tracking-[0.18em] shimmer-text font-semibold flex items-center gap-2">
+        <span>✦</span><span>PRANATHI CP</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-xs tracking-[0.15em] uppercase text-ivory-cream/85">
+        <a href="#about" class="hover:text-gold-bright transition-colors">About</a>
+        <a href="#arcade" class="hover:text-cosmic-rose transition-colors">Void Arcade</a>
+        <a href="#lore" class="hover:text-gold-bright transition-colors">Lore</a>
+        <a href="#research" class="hover:text-gold-bright transition-colors">Research</a>
+        <a href="#contact" class="px-4 py-2 rounded-full bg-gradient-to-r from-emerald-velvet to-cosmic-amethyst text-white font-semibold hover:opacity-95 transition">
+          Connect
+        </a>
+      </nav>
+      <button id="menu-btn" aria-label="Toggle menu" class="md:hidden text-gold-bright p-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+        </svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-cosmic-night border-t border-gold-antique/20 px-6 py-4 space-y-3 text-xs tracking-[0.15em] uppercase">
+      <a href="#about" class="block py-1 hover:text-gold-bright">About</a>
+      <a href="#arcade" class="block py-1 hover:text-cosmic-rose">Void Arcade</a>
+      <a href="#lore" class="block py-1 hover:text-gold-bright">Lore</a>
+      <a href="#research" class="block py-1 hover:text-gold-bright">Research</a>
+      <a href="#contact" class="block py-1 text-gold-bright font-semibold">Connect</a>
+    </div>
+  </header>
+
+  <!-- HERO (vertical, steady, full-fit portrait) -->
+  <section id="top" class="whimsy-hero relative overflow-hidden text-ivory-cream py-20 md:py-24 px-6">
+    <span class="absolute top-12 left-10 text-gold-bright text-2xl animate-twinkle select-none">✦</span>
+    <span class="absolute top-28 right-16 text-cosmic-rose text-xl animate-twinkle-slow select-none">✧</span>
+    <span class="absolute bottom-20 left-1/4 text-cosmic-lilac text-lg animate-twinkle select-none">✺</span>
+
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center relative z-10">
+      <div class="md:col-span-7 space-y-6 text-center md:text-left">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold-antique/40 text-gold-soft text-xs tracking-[0.2em] uppercase">
+          <span>🪐</span><span>MSc Psychology · Bengaluru</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-wide leading-tight">
+          Pranathi <span class="shimmer-text">CP</span>
+        </h1>
+
+        <p class="font-serif italic text-2xl text-cosmic-lilac leading-relaxed">
+          Clinical neuropsychology, ASD &amp; psychometrics by day — feral dog lore, Demon Slayer study arcs, and cosmic existentialism by night.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
+          <a href="#arcade" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-gold-antique via-cosmic-rose to-cosmic-amethyst text-cosmic-night font-bold text-xs tracking-[0.16em] uppercase shadow-lg hover:scale-105 transition">
+            Enter Void Arcade
+          </a>
+          <a href="https://www.instagram.com/pranathi.chincholi?jplx=MXhtZXM1cW12N3JsOQ==" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-full border border-gold-bright/70 text-gold-soft text-xs tracking-[0.16em] uppercase hover:bg-white/10 transition">
+            @pranathi.chincholi
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-5 flex justify-center">
+        <div class="arch-portrait w-72 sm:w-80 h-[460px] overflow-hidden bg-cosmic-plum relative">
+          <img
+            src="I%202.jpeg"
+            alt="Pranathi CP"
+            class="w-full h-full object-cover object-top block"
+          />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-cosmic-night/90 via-cosmic-night/45 to-transparent p-5 text-center">
+            <p class="font-serif italic text-lg text-gold-bright">main character in a peer-reviewed plot</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="about" class="py-20 px-6">
+    <div class="max-w-4xl mx-auto text-center reveal">
+      <p class="font-display text-xs tracking-[0.28em] text-cosmic-amethyst uppercase mb-2">✦ Profile ✦</p>
+      <h2 class="font-display text-3xl sm:text-4xl text-emerald-deep mb-6">Brains, Spectra &amp; Soft Chaos</h2>
+      <p class="font-serif text-xl sm:text-2xl leading-relaxed text-cosmic-night/90 mb-5">
+        MSc Psychology student at <strong>Surana College</strong> interested in clinical neuropsychology, <strong>Autism Spectrum Disorder (ASD)</strong>, psychopathology diagnostics, and cognitive health.
+      </p>
+      <p class="text-base text-cosmic-night/75 max-w-3xl mx-auto leading-relaxed">
+        Research interests also include maternal mental health in employment contexts and evidence-based interventions, including Animal-Assisted Therapy. Developed the Student Language Insecurity Scale, gaining hands-on experience in psychometric tool development. Committed to advancing institutional frameworks that support student wellbeing.
+      </p>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE VOID ARCADE -->
+  <section id="arcade" class="py-20 px-6 bg-gradient-to-b from-cosmic-night via-cosmic-plum to-emerald-deep text-ivory-cream">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <p class="font-display text-xs tracking-[0.28em] text-cosmic-rose uppercase mb-2">✦ Interactive Corner ✦</p>
+        <h2 class="font-display text-3xl sm:text-4xl shimmer-text">Space Myths, Psyche Call-Outs &amp; Mood Ring</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 reveal">
+        <div class="rounded-3xl bg-white/10 backdrop-blur-md border border-gold-antique/35 p-7 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-lg tracking-wider text-gold-bright mb-2">1. Pick Your Current Brain State</h3>
+            <p class="text-xs text-cosmic-lilac mb-5">Not breathing exercises. Just honest diagnostics.</p>
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="setMood('void')" class="px-4 py-3 rounded-2xl bg-cosmic-night/70 hover:bg-cosmic-amethyst/60 border border-white/15 text-xs font-semibold transition">🕳️ Void Gazing</button>
+              <button onclick="setMood('hyper')" class="px-4 py-3 rounded-2xl bg-cosmic-night/70 hover:bg-cosmic-amethyst/60 border border-white/15 text-xs font-semibold transition">⚡ Hyperfixation</button>
+              <button onclick="setMood('anova')" class="px-4 py-3 rounded-2xl bg-cosmic-night/70 hover:bg-cosmic-amethyst/60 border border-white/15 text-xs font-semibold transition">📉 SPSS Grief</button>
+              <button onclick="setMood('feral')" class="px-4 py-3 rounded-2xl bg-cosmic-night/70 hover:bg-cosmic-amethyst/60 border border-white/15 text-xs font-semibold transition">🐕 Feral Softness</button>
+            </div>
+          </div>
+          <div id="mood-output" class="mt-6 p-4 rounded-2xl bg-cosmic-night/80 border border-cosmic-rose/40 font-serif italic text-xl text-gold-soft">
+            Click a button to receive your mildly unhinged forecast.
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-white/10 backdrop-blur-md border border-cosmic-rose/35 p-7 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-lg tracking-wider text-cosmic-rose mb-2">2. Galaxy Myths &amp; Dark-Humour Truths</h3>
+            <p class="text-xs text-cosmic-lilac mb-5">Fact-checked by vibes and existential dread.</p>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="rollLore('myth')" class="px-5 py-3 rounded-full bg-gold-antique text-cosmic-night font-bold text-xs uppercase tracking-wider hover:bg-gold-bright transition">
+                🛸 Myth vs. Reality
+              </button>
+              <button onclick="rollLore('joke')" class="px-5 py-3 rounded-full bg-cosmic-rose text-cosmic-night font-bold text-xs uppercase tracking-wider hover:opacity-90 transition">
+                💀 Gen-Z Psyche Joke
+              </button>
+            </div>
+          </div>
+          <div id="lore-output" class="mt-6 p-4 rounded-2xl bg-cosmic-night/80 border border-gold-bright/35 text-sm leading-relaxed text-ivory-cream">
+            <strong>Myth:</strong> Space is silent and peaceful. <strong>Reality:</strong> Black holes literally scream in acoustic waves—very late-stage-grad-school energy.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LORE: DOGS & DEMON SLAYER -->
+  <section id="lore" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto space-y-12">
+      <div class="text-center reveal">
+        <p class="font-display text-xs tracking-[0.28em] text-emerald-royal uppercase mb-2">✦ Side Quests ✦</p>
+        <h2 class="font-display text-3xl sm:text-4xl text-cosmic-night">Origin Stories Nobody Asked For</h2>
+      </div>
+
+      <!-- Dog Story -->
+      <div class="whimsy-card rounded-3xl bg-white border-2 border-gold-antique/35 p-7 md:p-10 grid lg:grid-cols-12 gap-8 items-center reveal">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-mist text-emerald-royal text-xs font-bold uppercase tracking-wider">
+            Did You Know This About Me?
+          </span>
+          <h3 class="font-serif text-3xl font-bold text-cosmic-night">How Two Street Dogs Bit Me &amp; Fixed My Entire Personality</h3>
+          <p class="text-sm md:text-base leading-relaxed text-cosmic-night/80">
+            Plot twist of the century: I was <em>not</em> originally a dog person. Then one evening in 4th grade, while I was out playing, two street dogs bit me—God only knows what chaotic aura I was radiating, oopsie. Instead of unlocking a lifelong phobia, my brain said <em>“actually, let’s marry them.”</em> I started feeding them daily, petting them like royalty, and turning into their unpaid PR team. When they eventually passed, I cried for almost a whole week. Villain-to-lover arc, zero regrets.
+          </p>
+          <button onclick="petDogs()" class="px-5 py-2.5 rounded-full bg-emerald-royal text-white text-xs font-bold uppercase tracking-wider hover:bg-cosmic-amethyst active:scale-95 transition">
+            🐾 Pet the Dogs (<span id="pet-count">0</span>)
+          </button>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+          <div id="dog-card-1" class="relative rounded-2xl h-64 w-full overflow-hidden border-2 border-gold-antique/40 shadow-md bg-ivory-warm">
+            <img
+              src="dogesh.jpeg"
+              alt="Street dog looking up"
+              class="w-full h-full object-contain object-center"
+            />
+          </div>
+          <div id="dog-card-2" class="relative rounded-2xl h-64 w-full overflow-hidden border-2 border-cosmic-amethyst/40 shadow-md bg-ivory-warm">
+            <img
+              src="dogesh%20pt%202.jpeg"
+              alt="Two dogs resting together"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Demon Slayer Story -->
+      <div class="whimsy-card rounded-3xl bg-gradient-to-r from-cosmic-night via-cosmic-plum to-emerald-deep text-ivory-cream p-7 md:p-10 grid lg:grid-cols-12 gap-8 items-center reveal">
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl overflow-hidden border-2 border-gold-bright/50 bg-cosmic-night shadow-xl">
+            <img src="DS.avif" alt="Demon Slayer study motivation" class="w-full h-64 object-cover object-center" />
+            <p class="font-display text-[11px] tracking-[0.22em] text-gold-bright uppercase text-center py-2.5 bg-cosmic-night/95">
+              Total Concentration: Study Mode
+            </p>
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-gold-bright text-xs font-bold uppercase tracking-wider">
+            Anime Coping Mechanism
+          </span>
+          <h3 class="font-serif text-3xl font-bold text-white">Demon Slayer Is My Unlicensed Academic Coach</h3>
+          <p class="text-sm md:text-base leading-relaxed text-ivory-cream/85">
+            Therapists say “use Pomodoro timers.” I say: <strong>Total Concentration Breathing</strong> while pretending my 40-page PDF is an Upper Moon demon. Nothing cures procrastinating on stats faster than Tanjiro refusing to die over a math problem while ufotable animates the ceiling.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION, PROJECTS & TOOLKIT (minimally elaborative) -->
+  <section id="research" class="py-16 px-6 bg-ivory-warm/70 border-y border-gold-antique/25">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10 reveal">
+        <p class="font-display text-xs tracking-[0.25em] text-cosmic-amethyst uppercase mb-2">✦ Receipt Ledger ✦</p>
+        <h2 class="font-display text-3xl text-emerald-deep">Education, Projects &amp; Toolkit</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 reveal">
+        <div class="whimsy-card bg-white rounded-2xl p-6 border border-gold-antique/30">
+          <h3 class="font-display text-sm tracking-wider uppercase text-emerald-royal mb-3">Education &amp; Role</h3>
+          <ul class="text-sm space-y-2 text-cosmic-night/80">
+            <li><strong>MSc Psychology</strong> · Surana College (2027) — neuropsychology &amp; scales.</li>
+            <li><strong>BSc Psy &amp; Zoo</strong> · MLACW (2024, 8.31 CGPA) — mind + wildlife.</li>
+            <li><strong>PU (PCMB)</strong> · RNS PU College (2021, First Class).</li>
+            <li><strong>Intern</strong> · MediBuddy (2024–2025) — digital health.</li>
+          </ul>
+        </div>
+
+        <div class="whimsy-card bg-white rounded-2xl p-6 border border-cosmic-amethyst/30">
+          <h3 class="font-display text-sm tracking-wider uppercase text-cosmic-amethyst mb-3">Projects</h3>
+          <ul class="text-sm space-y-2 text-cosmic-night/80">
+            <li><strong>Linguistic Insecurity Scale</strong> — quantitative tool &amp; paper.</li>
+            <li><strong>Mission LiFE</strong> — govt. policy review as Ambassador.</li>
+            <li><strong>Perceived Stress</strong> — young-adult BSc study.</li>
+            <li><strong>Mahout–Elephant Bond</strong> — Bannerghatta mixed-method study.</li>
+            <li><strong>Soil Percolation</strong> — IISc Lake Symposium 2022 poster.</li>
+          </ul>
+        </div>
+
+        <div class="whimsy-card bg-white rounded-2xl p-6 border border-emerald-royal/30">
+          <h3 class="font-display text-sm tracking-wider uppercase text-emerald-deep mb-3">Toolkit &amp; Creds</h3>
+          <ul class="text-sm space-y-2 text-cosmic-night/80">
+            <li><strong>Tools:</strong> IBM SPSS, KNIME, Excel, assessments.</li>
+            <li><strong>NIMHANS:</strong> neuro conf., MNS care, gatekeeper &amp; HR.</li>
+            <li><strong>Workshops:</strong> CNRI/CHRIST ASD, SYNOD, Dance Therapy.</li>
+            <li><strong>Clubs:</strong> Literary Club VP, KAIROS, Mental Health Sante.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="whimsy-hero text-ivory-cream py-16 px-6 text-center">
+    <div class="max-w-2xl mx-auto space-y-5">
+      <h2 class="font-display text-3xl shimmer-text">Summon Me</h2>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="mailto:pranathichincholi@gmail.com" class="px-6 py-3 rounded-full bg-gold-antique text-cosmic-night font-bold text-xs uppercase tracking-wider hover:bg-gold-bright transition">
+          pranathichincholi@gmail.com
+        </a>
+        <a href="https://www.instagram.com/pranathi.chincholi?jplx=MXhtZXM1cW12N3JsOQ==" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full border border-cosmic-rose text-cosmic-rose font-semibold text-xs uppercase tracking-wider hover:bg-white/10 transition">
+          Instagram
+        </a>
+      </div>
+      <p class="text-xs tracking-[0.18em] uppercase text-ivory-cream/60">Bengaluru · © 2026 Pranathi CP</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const moods = {
+      void: '🕳️ Orbiting a black hole mentally. Do not ask what p-value I meant.',
+      hyper: '⚡ Wiki-diving into basal ganglia lore at 2 AM while ignoring three unread emails.',
+      anova: '📉 My assumptions are violated and frankly, so am I.',
+      feral: '🐕 Ready to negotiate treaties with stray dogs and ignore deadlines.'
+    };
+    function setMood(key) {
+      document.getElementById('mood-output').textContent = moods[key];
+    }
+
+    const myths = [
+      'Myth: Astronauts float because there is zero gravity in orbit. Reality: They are literally falling sideways and missing Earth—peak avoidance coping.',
+      'Myth: Dark side of the Moon is permanently cursed. Reality: It gets sunlight too; it just refuses to make eye contact with us.',
+      'Myth: Venus is chill. Reality: 465°C sulfuric acid clouds. Still less toxic than group-project revisions.'
+    ];
+    const jokes = [
+      'Gen-Z psyche check: Freud said everything is repressed; SPSS says everything is singular until you delete one column.',
+      'We are all stardust, which is poetic until you remember stardust still has to submit ethics approval.',
+      'Therapy: “Name your feelings.” Me: “Cosmic static, p = 0.053, and a stray dog.”'
+    ];
+    let mIdx = 0, jIdx = 0;
+    function rollLore(type) {
+      const out = document.getElementById('lore-output');
+      if (type === 'myth') {
+        out.textContent = myths[mIdx % myths.length];
+        mIdx++;
+      } else {
+        out.textContent = jokes[jIdx % jokes.length];
+        jIdx++;
+      }
+    }
+
+    let pets = 0;
+    function petDogs() {
+      pets++;
+      document.getElementById('pet-count').textContent = pets;
+      const cards = [document.getElementById('dog-card-1'), document.getElementById('dog-card-2')];
+      const hearts = ['❤️', '💖', '💕', '💗', '💓'];
+
+      cards.forEach(card => {
+        if (!card) return;
+        for (let i = 0; i < 3; i++) {
+          const heart = document.createElement('span');
+          heart.className = 'dog-heart';
+          heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+          heart.style.left = (25 + Math.random() * 50) + '%';
+          heart.style.top = (45 + Math.random() * 35) + '%';
+          heart.style.setProperty('--tx', `${(Math.random() - 0.5) * 44}px`);
+          card.appendChild(heart);
+          setTimeout(() => heart.remove(), 1050);
+        }
+      });
+    }
+
+    let lastSparkle = 0;
+    window.addEventListener('pointermove', (e) => {
+      const now = Date.now();
+      if (now - lastSparkle < 120) return;
+      lastSparkle = now;
+      const el = document.createElement('span');
+      el.className = 'sparkle-trail';
+      el.textContent = ['✦', '✧', '✨'][Math.floor(Math.random() * 3)];
+      el.style.left = e.clientX + 'px';
+      el.style.top = e.clientY + 'px';
+      el.style.color = '#D4A84F';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 800);
+    });
+  </script>
+</body>
+</html>
